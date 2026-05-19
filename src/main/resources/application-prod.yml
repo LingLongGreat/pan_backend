@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pan-backend
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/pan_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=true&allowPublicKeyRetrieval=false
+    username: student
+    password: Student_123
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
+      database: 0
+
+# 自定义配置
+pan:
+  jwt:
+    secret: du1tl6KMj6j8CNmVOUQYtK7acadQPiTLQbOhJBHN8OHJlG/o0smHEeki+jmW51c603teTbcM1KzSkknwR3m9SA==
+    access-token-validity: 7200000
+    refresh-token-validity: 604800000
+  storage:
+    local-path: /www/wwwroot/pan_backend/uploads
+    resource-url: /uploads/**
+    max-file-size: 3221225472
+    default-limit: 10737418240
+  cors:
+    allowed-origins: "*"
+
+# 生产环境禁用Swagger
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
